@@ -1,0 +1,26 @@
+package tn.esprit.slimi_hadil.entities;
+
+import jakarta.persistence.*;
+import lombok.*;
+
+import java.time.LocalDate;
+import java.util.List;
+@Entity
+@Getter
+@Setter
+@ToString
+@NoArgsConstructor
+@AllArgsConstructor
+public class Instructor {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long numInstructor;
+
+    private String firstName;
+    private String lastName;
+    private LocalDate dateOfHire;
+
+    // Unidirectional one-to-many: Instructor -> Course (creates a join table)
+    @OneToMany
+    private List<Course> courses;
+}
